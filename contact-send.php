@@ -32,6 +32,17 @@ function validText(string $value, int $maxLength): bool
     return $value !== '' && preg_match('/\A.{1,' . $maxLength . '}\z/su', $value) === 1;
 }
 
+function readMailPassword(string $directory): string
+{
+    $file = $directory . DIRECTORY_SEPARATOR . 'smtp-password.txt';
+    $secret = @is_readable($file) ? @file_get_contents($file, false, null, 0, 1025) : false;
+    $password = is_string($secret) ? rtrim(preg_replace('/^\xEF\xBB\xBF/', '', $secret), "\r\n") : '';
+    if ($password === '' || strlen($password) > 1024 || preg_match('/[\r\n\x00]/', $password)) {
+        return '';
+    }
+    return $password;
+}
+
 function reserveSubmission(string $path, string $visitor): bool
 {
     $file = @fopen($path, 'c+b');
@@ -65,8 +76,20 @@ function reserveSubmission(string $path, string $visitor): bool
     }
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    header('Allow: POST');
+$method = $_SERVER['REQUEST_METHOD'] ?? '';
+$privateDirectory = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'antikbilge-contact';
+if ($method === 'GET') {
+    if (!extension_loaded('openssl') || !@is_writable($privateDirectory)
+        || readMailPassword($privateDirectory) === '') {
+        respond(503, 'Doğrudan gönderim şu anda kullanılamıyor.');
+    }
+    header('Cache-Control: no-store');
+    header('X-Antik-Bilge-Contact: ready');
+    http_response_code(204);
+    exit;
+}
+if ($method !== 'POST') {
+    header('Allow: GET, POST');
     respond(405, 'Bu adres yalnızca iletişim formu üzerinden kullanılır.');
 }
 
@@ -94,11 +117,8 @@ if (!validText($name, 120) || preg_match('/[\x00-\x1F\x7F]/', $name)
     respond(422, 'Adınızı, geçerli bir e-posta adresini ve mesajınızı kontrol edin.');
 }
 
-$privateDirectory = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'antikbilge-contact';
-$passwordFile = $privateDirectory . DIRECTORY_SEPARATOR . 'smtp-password.txt';
-$secret = is_readable($passwordFile) ? @file_get_contents($passwordFile, false, null, 0, 1025) : false;
-$password = is_string($secret) ? rtrim(preg_replace('/^\xEF\xBB\xBF/', '', $secret), "\r\n") : '';
-if ($password === '' || strlen($password) > 1024 || preg_match('/[\r\n\x00]/', $password)) {
+$password = readMailPassword($privateDirectory);
+if ($password === '') {
     respond(503, 'Form şu anda gönderim yapamıyor. İletişim sayfamızdaki e-posta adresini kullanabilirsiniz.');
 }
 

@@ -3,8 +3,9 @@
 const contactForm = document.querySelector(".contact-form");
 const contactStatus = contactForm.querySelector(".contact-status");
 const sendButton = contactForm.querySelector('button[type="submit"]');
+const endpoint = "/contact-send.php";
 
-contactForm.addEventListener("submit", async (event) => {
+async function sendContactMessage(event) {
     event.preventDefault();
     if (sendButton.disabled) return;
 
@@ -27,4 +28,19 @@ contactForm.addEventListener("submit", async (event) => {
     } finally {
         sendButton.disabled = false;
     }
-});
+}
+
+fetch(endpoint, { cache: "no-store", headers: { Accept: "application/json" } })
+    .then((response) => {
+        if (response.status !== 204 || response.headers.get("X-Antik-Bilge-Contact") !== "ready") return;
+
+        contactForm.action = endpoint;
+        contactForm.enctype = "application/x-www-form-urlencoded";
+        contactForm.elements.website.disabled = false;
+        contactForm.querySelector(".contact-mode").textContent = "Mesajınızı buradan doğrudan gönderebilirsiniz.";
+        sendButton.textContent = "Gönder";
+        contactForm.addEventListener("submit", sendContactMessage);
+    })
+    .catch(() => {
+        // The email draft form remains available if the server cannot be reached.
+    });

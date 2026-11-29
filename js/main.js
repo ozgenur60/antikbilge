@@ -136,6 +136,7 @@ document.addEventListener('keydown',function(e){
 var contactForm=document.querySelector('.contact-form');
 if (contactForm){
     contactForm.addEventListener('submit',function(e){
+        if (!this.action.startsWith('mailto:')) return;
         e.preventDefault();
         var formData=new FormData(this);
         var subject='Antik Bilge iletişim mesajı';
