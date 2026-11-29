@@ -82,7 +82,7 @@ function reserveSubmission(string $path, string $visitor): bool
 
 $method = $_SERVER['REQUEST_METHOD'] ?? '';
 $privateDirectory = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'antikbilge-contact';
-$rateFile = $privateDirectory . DIRECTORY_SEPARATOR . 'submission-rate.json';
+$rateFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'tmp' . DIRECTORY_SEPARATOR . 'antikbilge-contact-submissions.json';
 if ($method === 'GET') {
     if (!extension_loaded('openssl')) {
         respond(200, 'Doğrudan gönderim kullanılamıyor. Durum: AB-TLS.', false);
@@ -90,9 +90,11 @@ if ($method === 'GET') {
     if (readMailPassword($privateDirectory) === '') {
         respond(200, 'Doğrudan gönderim kullanılamıyor. Durum: AB-POSTA.', false);
     }
-    if (!@is_writable(@is_file($rateFile) ? $rateFile : $privateDirectory)) {
+    $rateHandle = @fopen($rateFile, 'c+b');
+    if ($rateHandle === false) {
         respond(200, 'Doğrudan gönderim kullanılamıyor. Durum: AB-DIZIN.', false);
     }
+    fclose($rateHandle);
     respond(200, 'Antik Bilge iletişim formu gönderime hazır.', true);
 }
 if ($method !== 'POST') {
