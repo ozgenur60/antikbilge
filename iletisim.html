@@ -155,8 +155,11 @@
                             </a>
                         </div>
                     </div>
-                    <form class="contact-form" action="mailto:antikbilge.co@gmail.com" method="post" enctype="text/plain">
-                        <p>Mesajınızı e-posta uygulamanızda açıp oradan gönderebilirsiniz.</p>
+                    <form class="contact-form" action="/contact-send.php" method="post">
+                        <div hidden>
+                            <label for="contact-website">Bu alanı boş bırakın</label>
+                            <input type="text" name="website" id="contact-website" autocomplete="off" tabindex="-1">
+                        </div>
                         <div class="form-group">
                             <label class="sr-only" for="contact-name">Adınız</label>
                             <input type="text" id="contact-name" maxlength="120" name="name" placeholder="Adınız" required>
@@ -169,7 +172,7 @@
                             <label class="sr-only" for="contact-message">Mesajınız</label>
                             <textarea id="contact-message" maxlength="1600" name="message" placeholder="Mesajınız" rows="5" required></textarea>
                         </div>
-                        <button type="submit" class="btn-primary">E-posta Taslağını Aç</button>
+                        <button type="submit" class="btn-primary">Gönder</button>
                         <p class="contact-status" role="status"></p>
                     </form>
                 </div>
@@ -219,5 +222,6 @@
     </footer>
 
     <script src="js/main.js?v=3" defer></script>
+    <script src="js/contact-form.js" defer></script>
 </body>
 </html>
