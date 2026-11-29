@@ -31,8 +31,10 @@ async function sendContactMessage(event) {
 }
 
 fetch(endpoint, { cache: "no-store", headers: { Accept: "application/json" } })
-    .then((response) => {
-        if (response.status !== 204 || response.headers.get("X-Antik-Bilge-Contact") !== "ready") return;
+    .then(async (response) => {
+        if (!response.ok) return;
+        const serverStatus = await response.json();
+        if (serverStatus.ready !== true) return;
 
         contactForm.action = endpoint;
         contactForm.enctype = "application/x-www-form-urlencoded";

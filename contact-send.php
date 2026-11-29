@@ -3,14 +3,18 @@ declare(strict_types=1);
 
 use PHPMailer\PHPMailer\PHPMailer;
 
-function respond(int $status, string $message): void
+function respond(int $status, string $message, ?bool $ready = null): void
 {
     http_response_code($status);
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
     if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) {
         header('Content-Type: application/json; charset=UTF-8');
-        echo json_encode(['message' => $message], JSON_UNESCAPED_UNICODE);
+        $response = ['message' => $message];
+        if ($ready !== null) {
+            $response['ready'] = $ready;
+        }
+        echo json_encode($response, JSON_UNESCAPED_UNICODE);
     } else {
         header('Content-Type: text/html; charset=UTF-8');
         echo '<!doctype html><html lang="tr"><meta charset="UTF-8">'
@@ -78,15 +82,18 @@ function reserveSubmission(string $path, string $visitor): bool
 
 $method = $_SERVER['REQUEST_METHOD'] ?? '';
 $privateDirectory = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'antikbilge-contact';
+$rateFile = $privateDirectory . DIRECTORY_SEPARATOR . 'submission-rate.json';
 if ($method === 'GET') {
-    if (!extension_loaded('openssl') || !@is_writable($privateDirectory)
-        || readMailPassword($privateDirectory) === '') {
-        respond(503, 'Doğrudan gönderim şu anda kullanılamıyor.');
+    if (!extension_loaded('openssl')) {
+        respond(200, 'Doğrudan gönderim kullanılamıyor. Durum: AB-TLS.', false);
     }
-    header('Cache-Control: no-store');
-    header('X-Antik-Bilge-Contact: ready');
-    http_response_code(204);
-    exit;
+    if (readMailPassword($privateDirectory) === '') {
+        respond(200, 'Doğrudan gönderim kullanılamıyor. Durum: AB-POSTA.', false);
+    }
+    if (!@is_writable(@is_file($rateFile) ? $rateFile : $privateDirectory)) {
+        respond(200, 'Doğrudan gönderim kullanılamıyor. Durum: AB-DIZIN.', false);
+    }
+    respond(200, 'Antik Bilge iletişim formu gönderime hazır.', true);
 }
 if ($method !== 'POST') {
     header('Allow: GET, POST');
@@ -124,7 +131,7 @@ if ($password === '') {
 
 try {
     $visitor = hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', $password);
-    if (!reserveSubmission($privateDirectory . DIRECTORY_SEPARATOR . 'submission-rate.json', $visitor)) {
+    if (!reserveSubmission($rateFile, $visitor)) {
         header('Retry-After: 600');
         respond(429, 'Kısa sürede çok fazla gönderim denendi. Lütfen birkaç dakika sonra tekrar deneyin.');
     }
