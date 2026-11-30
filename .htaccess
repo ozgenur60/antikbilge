@@ -22,6 +22,9 @@ RewriteRule ^(.*)$ https://antikbilge.com/$1 [L,R=301]
 # 3. TRAILING SLASH NORMALIZATION
 # Remove trailing slash from non-directory URLs
 # =====================================================
+# Normalize article URLs before the filesystem directory check below.
+RewriteRule ^articles/gobeklitepe-nedir/$ /articles/gobeklitepe-nedir [R=301,L,NC]
+
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_URI} (.+)/$
 RewriteRule ^ %1 [L,R=301]
