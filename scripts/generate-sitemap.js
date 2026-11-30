@@ -7,7 +7,7 @@
  *
  * Features:
  * - Scans all HTML files in the repository
- * - Generates proper lastmod dates from git or file modification time
+ * - Uses editorial Article dates and preserves existing sitemap image entries
  * - Sets appropriate priority and changefreq based on page type
  * - Outputs sitemap.xml to repository root
  */
@@ -19,6 +19,16 @@ const { execSync } = require('child_process');
 // Configuration
 const SITE_URL = 'https://antikbilge.com';
 const ROOT_DIR = path.join(__dirname, '..');
+const sitemapPath = path.join(ROOT_DIR, 'sitemap.xml');
+const previousSitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+const imageEntries = new Map(
+    [...previousSitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+        .map(([, entry]) => [
+            entry.match(/<loc>([^<]+)<\/loc>/)?.[1],
+            [...entry.matchAll(/<ns1:image>[\s\S]*?<\/ns1:image>/g)].map(([image]) => image)
+        ])
+        .filter(([url, images]) => url && images.length)
+);
 
 // Page type configurations
 const PAGE_CONFIG = {
@@ -123,7 +133,13 @@ function generateSitemap() {
             url += relativePath.replace(/\.html$/, '');
         }
 
-        const lastmod = getLastModified(filePath);
+        const articleDate = relativePath.startsWith('articles/')
+            ? fs.readFileSync(filePath, 'utf8').match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T[^"]*)?"/)?.[1]
+            : undefined;
+        if (relativePath.startsWith('articles/') && !articleDate) {
+            throw new Error(`Article güncelleme tarihi eksik: ${relativePath}`);
+        }
+        const lastmod = articleDate ?? getLastModified(filePath);
 
         urls.push({
             loc: url,
@@ -146,7 +162,7 @@ function generateSitemap() {
 
     // Generate XML
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-    xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+    xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:ns1="http://www.google.com/schemas/sitemap-image/1.1">\n';
 
     for (const url of urls) {
         xml += '  <url>\n';
@@ -154,6 +170,9 @@ function generateSitemap() {
         xml += `    <lastmod>${url.lastmod}</lastmod>\n`;
         xml += `    <changefreq>${url.changefreq}</changefreq>\n`;
         xml += `    <priority>${url.priority}</priority>\n`;
+        for (const image of imageEntries.get(url.loc) ?? []) {
+            xml += `    ${image}\n`;
+        }
         xml += '  </url>\n';
     }
 
@@ -169,7 +188,7 @@ function main() {
     console.log('Generating sitemap for Antik Bilge...\n');
 
     const sitemap = generateSitemap();
-    const outputPath = path.join(ROOT_DIR, 'sitemap.xml');
+    const outputPath = sitemapPath;
 
     fs.writeFileSync(outputPath, sitemap, 'utf-8');
 

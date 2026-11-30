@@ -25,30 +25,8 @@ Disallow: /*?s=
 Disallow: /*?p=
 Disallow: /*?page_id=
 
-# Allow important resources
-Allow: /css/
-Allow: /js/
-Allow: /images/
-Allow: /articles/
-
 # Crawl-delay for polite crawling (optional, not all bots respect this)
 # Crawl-delay: 1
-
-# =====================================================
-# Specific bot rules
-# =====================================================
-
-# Google
-User-agent: Googlebot
-Allow: /
-
-# Bing
-User-agent: Bingbot
-Allow: /
-
-# Yandex (for Turkish SEO)
-User-agent: Yandex
-Allow: /
 
 # Block AI training crawlers (optional - uncomment if desired)
 # User-agent: GPTBot

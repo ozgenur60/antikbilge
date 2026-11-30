@@ -10,6 +10,10 @@ const sitemapUrls = new Set(
     .map((match) => match[1])
     .filter((url) => !url.includes('/images/'))
 );
+const sitemapDates = new Map(
+  [...sitemap.matchAll(/<loc>(https:\/\/antikbilge\.com\/articles\/[^<]*)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)]
+    .map((match) => [match[1], match[2]])
+);
 const failures = [];
 
 function htmlFiles(directory) {
@@ -31,6 +35,15 @@ for (const file of htmlFiles(root)) {
   if (!canonical) {
     failures.push(`${path.relative(root, file)}: canonical adres eksik.`);
     continue;
+  }
+
+  if (canonical.startsWith('https://antikbilge.com/articles/')) {
+    const articleDate = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T[^"]*)?"/)?.[1];
+    const ogTag = html.match(/<meta\b[^>]*\bproperty=["']article:modified_time["'][^>]*>/i)?.[0];
+    const ogDate = ogTag?.match(/\bcontent=["'](\d{4}-\d{2}-\d{2})(?:T[^"']*)?["']/i)?.[1];
+    if (!articleDate || articleDate !== ogDate || articleDate !== sitemapDates.get(canonical)) {
+      failures.push(`${path.relative(root, file)}: sitemap, Article ve Open Graph güncelleme tarihleri eşleşmiyor.`);
+    }
   }
 
   expected.add(canonical);
