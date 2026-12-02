@@ -19,7 +19,7 @@ const checks = [
   { label: 'harici img src', regex: /<img\b[^>]*\bsrc=["']https?:\/\//gi },
   { label: 'harici og:image', regex: /<meta\b(?=[^>]*(?:property|name)=["']og:image["'])[^>]*content=["']https?:\/\/(?!antikbilge\.com\/)/gi },
   { label: 'harici twitter:image', regex: /<meta\b(?=[^>]*(?:property|name)=["']twitter:image["'])[^>]*content=["']https?:\/\/(?!antikbilge\.com\/)/gi },
-  { label: 'harici yap�land�r�lm�� g�rsel', regex: /"contentUrl"\s*:\s*"https?:\/\/(?!antikbilge\.com\/)/gi },
+  { label: 'harici yapılandırılmış görsel', regex: /"contentUrl"\s*:\s*"https?:\/\/(?!antikbilge\.com\/)/gi },
 ];
 
 const violations = [];
@@ -49,7 +49,7 @@ for (const file of htmlFiles) {
     for (let index = 0; index < lines.length; index++) {
       check.regex.lastIndex = 0;
       if (check.regex.test(lines[index])) {
-        violations.push(`${path.relative(root, file)}:${index + 1} - ${check.label}`);
+        violations.push(`${path.relative(root, file)}:${index + 1} — ${check.label}`);
       }
     }
   }
@@ -61,7 +61,7 @@ for (const file of htmlFiles) {
       const hasHeight = /\bheight=["']\d+["']/i.test(imageTag);
       if (!hasWidth || !hasHeight) {
         violations.push(
-          `${path.relative(root, file)}:${index + 1} - g�rsel width/height eksik`
+          `${path.relative(root, file)}:${index + 1} — görsel width/height eksik`
         );
       }
       const src = imageTag.match(/\bsrc=["']([^"']+)["']/i);
@@ -77,10 +77,9 @@ for (const file of htmlFiles) {
 }
 
 if (violations.length) {
-  console.error('G�rsel politikas� ihlalleri:');
+  console.error('Görsel politikası ihlalleri:');
   console.error(violations.join('\n'));
   process.exit(1);
 }
 
-console.log(`G�rsel politikas� do�ruland�: ${htmlFiles.length} HTML dosyas�.`);
-
+console.log(`Görsel politikası doğrulandı: ${htmlFiles.length} HTML dosyası.`);
