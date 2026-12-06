@@ -825,6 +825,12 @@
     </ns1:image>
   </url>
   <url>
+    <loc>https://antikbilge.com/gezi-rehberi</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://antikbilge.com/iskandinav-mitolojisi</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -967,5 +973,6 @@
   <url><loc>https://antikbilge.com/articles/nefertiti-kimdir-misirin-en-guzel-kralicesi</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><ns1:image><ns1:loc>https://antikbilge.com/images/nefertiti-bustu-kapak.webp</ns1:loc></ns1:image></url>
   <url><loc>https://antikbilge.com/articles/yildizli-gece-tablosu-ne-anlatiyor</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><ns1:image><ns1:loc>https://antikbilge.com/images/yildizli-gece-van-gogh-kapak.webp</ns1:loc></ns1:image></url>
   <url><loc>https://antikbilge.com/articles/marcus-aurelius-kimdir</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><ns1:image><ns1:loc>https://antikbilge.com/images/marcus-aurelius-bustu-kapak.webp</ns1:loc></ns1:image></url>
+  <url><loc>https://antikbilge.com/articles/efes-antik-kenti-gezi-rehberi</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
 
