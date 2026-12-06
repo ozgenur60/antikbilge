@@ -46,6 +46,7 @@ const hierarchyByCategory = {
   Tarih: [['Tarih', 'tarih']],
   Arkeoloji: [['Arkeoloji', 'arkeoloji']],
   'Sanat Tarihi': [['Sanat Tarihi', 'sanat-tarihi']],
+  'Gezi Rehberi': [['Gezi Rehberi', 'gezi-rehberi']],
 };
 
 function cleanText(value) {
