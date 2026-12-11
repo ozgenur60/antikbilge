@@ -965,8 +965,8 @@
   </url>
   <url>
     <loc>https://antikbilge.com/articles/zeugma-mozaikleri-ve-cingene-kizinin-sirri</loc>
-    <ns1:image><ns1:loc>https://antikbilge.com/images/zeugma-cingene-kizi-kapak.webp</ns1:loc></ns1:image>
     <lastmod>2026-12-05</lastmod>
+    <ns1:image><ns1:loc>https://antikbilge.com/images/zeugma-cingene-kizi-kapak.webp</ns1:loc></ns1:image>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -980,5 +980,6 @@
   <url><loc>https://antikbilge.com/articles/mitoloji-bulmaca-rehberi</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><ns1:image><ns1:loc>https://antikbilge.com/images/olimpos-tanrilari-wtewael-clark.webp</ns1:loc></ns1:image></url>
   <url><loc>https://antikbilge.com/articles/pamukkale-hierapolis-gezi-rehberi</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><ns1:image><ns1:loc>https://antikbilge.com/images/pamukkale-travertenleri-kapak.webp</ns1:loc></ns1:image></url>
   <url><loc>https://antikbilge.com/articles/gobeklitepe-gezi-rehberi</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><ns1:image><ns1:loc>https://antikbilge.com/images/gobeklitepe-dikilitaslar-kapak.webp</ns1:loc></ns1:image></url>
+  <url><loc>https://antikbilge.com/articles/odysseusun-yolculugu-troyadan-ithakaya-butun-duraklar</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><ns1:image><ns1:loc>https://antikbilge.com/images/odysseia-destani-turner-national-gallery.webp</ns1:loc></ns1:image></url>
 </urlset>
 

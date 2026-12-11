@@ -43,6 +43,7 @@ const hierarchyByCategory = {
     ['Tarih', 'tarih'],
     ['Antik Mısır Tarihi', 'antik-misir-tarihi'],
   ],
+  Mitoloji: [['Mitoloji', 'mitoloji']],
   Tarih: [['Tarih', 'tarih']],
   Arkeoloji: [['Arkeoloji', 'arkeoloji']],
   'Sanat Tarihi': [['Sanat Tarihi', 'sanat-tarihi']],
