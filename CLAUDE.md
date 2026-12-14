@@ -80,8 +80,8 @@ General principles:
 
 ### Author (Özge Akbaba)
 
-- Every article is credited to Özge Akbaba: byline under the title, author box before "Bunları da Okuyun", and Article JSON-LD `author` linked to `https://antikbilge.com/ozge-akbaba#person`.
-- After publishing a new article, run `node scripts/apply-author.js`. It adds the author markup to new articles and refreshes the article list on `ozge-akbaba.html`. Running it again changes nothing.
+- Every article is credited to Özge Akbaba with one small author box before "Bunları da Okuyun" (round 40px photo + "Yazar Özge Akbaba"), and Article JSON-LD `author` linked to `https://antikbilge.com/ozge-akbaba#person`. Larin asked for it to stay small: no byline under the title, no bio in the box, and no "all articles" list or link anywhere.
+- After publishing a new article, run `node scripts/apply-author.js`. It adds the author box and schema to new articles. Running it again changes nothing.
 
 ### When Working on This Repository
 
