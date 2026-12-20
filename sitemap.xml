@@ -1009,5 +1009,11 @@
 <url><loc>https://antikbilge.com/articles/hephaistos-kimdir</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://antikbilge.com/articles/hestia-kimdir</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://antikbilge.com/articles/eros-kimdir</loc><lastmod>2026-12-20</lastmod></url>
+  <url>
+    <loc>https://antikbilge.com/articles/hekate-kimdir</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
 
