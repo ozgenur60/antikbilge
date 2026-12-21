@@ -78,6 +78,11 @@ General principles:
 - Read and edit the entire article before publication, including transitions, FAQ consistency and the ending. Checking sources and correcting an introduction alone does not complete editorial review.
 - Preserve the CCM19 configuration, historical accuracy, source attribution and the distinction between evidence and interpretation when editing prose.
 
+### Author (Özge Akbaba)
+
+- Every article is credited to Özge Akbaba with one small author box before "Bunları da Okuyun" (round 40px photo + "Yazar Özge Akbaba"), and Article JSON-LD `author` linked to `https://antikbilge.com/ozge-akbaba#person`. Larin asked for it to stay small: no byline under the title, no bio in the box, and no "all articles" list or link anywhere.
+- After publishing a new article, run `node scripts/apply-author.js`. It adds the author box and schema to new articles. Running it again changes nothing.
+
 ### When Working on This Repository
 
 1. **Before Making Changes**
