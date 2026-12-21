@@ -83,6 +83,11 @@ General principles:
 - Every article is credited to Özge Akbaba with one small author box before "Bunları da Okuyun" (round 40px photo + "Yazar Özge Akbaba"), and Article JSON-LD `author` linked to `https://antikbilge.com/ozge-akbaba#person`. Larin asked for it to stay small: no byline under the title, no bio in the box, and no "all articles" list or link anywhere.
 - After publishing a new article, run `node scripts/apply-author.js`. It adds the author box and schema to new articles. Running it again changes nothing.
 
+### Article Dates (dateModified)
+
+- Change an article's `dateModified` only when its body text or images really change. Do not change it for title or meta description edits, source list or FAQ formatting, author box, site-wide style changes, or adding a single linking sentence.
+- Never bump dates in bulk. When a date does change, update the Article JSON-LD `dateModified`, the `article:modified_time` meta and the sitemap `<lastmod>` together; `scripts/check-sitemap-coverage.js` checks that they match.
+
 ### When Working on This Repository
 
 1. **Before Making Changes**
