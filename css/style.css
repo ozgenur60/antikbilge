@@ -9,6 +9,11 @@
 .article-body .article-sources{list-style:disc;padding-left:1.5rem;margin:1rem 0 2rem}
 .article-body .article-sources>li{display:list-item;margin:.55rem 0;line-height:1.7}
 
+/* Makale gövdesinde tek ve sıcak bir metin tonu; başlıklar ve bağlantılar
+   mevcut lacivert kimliğini korur. */
+.article-body p,.article-body li,.article-body td,.article-body th{color:#463b31}
+.article-body .article-sources>li{color:#463b31}
+
 .article-body h3{margin:1.5rem 0 .75rem}
 
 /* Yazar: makale sonundaki küçük kutu ve yazar sayfası */
