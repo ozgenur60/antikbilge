@@ -76,6 +76,7 @@ General principles:
 - Explain evidence and uncertainty where relevant. Integrate these explanations into the narrative instead of repeatedly interrupting it with instructions about how the reader must interpret history.
 - Each paragraph must add a fact, connection or supported interpretation. Remove repeated definitions, repeated conclusions, redundant chronology and abstract closing sentences that merely restate the section.
 - Read and edit the entire article before publication, including transitions, FAQ consistency and the ending. Checking sources and correcting an introduction alone does not complete editorial review.
+- Every article, travel guides included, has 4–6 sources in the Kaynakça and 6–7 questions in the FAQ. Keep the strongest sources (official pages first) and count both before showing the article.
 - Preserve the CCM19 configuration, historical accuracy, source attribution and the distinction between evidence and interpretation when editing prose.
 
 ### Author (Özge Akbaba)
